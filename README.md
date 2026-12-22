@@ -34,7 +34,7 @@ Art by [Egor Klyuchnyk](https://chekavo.artstation.com/)
 
 Robot coordinates are stored in Cloud Firestore and fetched each time the player picks a robot for a spot on the illustration. The hitbox comparison itself happens in the browser using relative coordinates, so it works across screen sizes and scrolling positions.
 
-![Location checking](./readme-assets/feature-location-checks.webp)
+![Location checking](./readme-assets/feature-server-side-checks.webp)
 
 ### 📈 Global leaderboard
 
@@ -89,7 +89,7 @@ npm run deploy         # predeploy builds, then publishes dist/ to gh-pages
 
 Based on my experience, prototyping allows a more straightforward implementation. Even though the final status may differ from the original design in personal projects, it is definitely worth it in terms of time optimization. I don't consider myself a designer, but creating challenging interfaces is a great way to ~~hate yourself~~ polish your CSS skills.
 
-  <img src="./readme-assets/design-figma-prototype.webp" width="400" alt="Figma prototype">
+  <img src="./readme-assets/design-figma-prototype.png" width="400" alt="Figma prototype">
 
 ## Credits
 
