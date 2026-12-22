@@ -40,9 +40,13 @@ Robot coordinates are stored in Cloud Firestore and fetched each time the player
 
 _Robot City_ listens to the best 5 scores in real time from _Cloud Firestore_. When a player finishes, the game checks whether the result qualifies as a top score and asks if it may be recorded.
 
+![Leaderboard](./readme-assets/feature-leaderboard.webp)
+
 ### ❗ Profanity filter for player names
 
 Player names are checked in the browser with [bad-words](https://www.npmjs.com/package/bad-words) before a game starts, and names already shown on the leaderboard cannot be reused. Because a top score can stay on the leaderboard for a long time, a server-side dictionary would be ideal for a competitive game; for this small free project the filter is a light UX guard only.
+
+![Profanity Filter](./readme-assets/feature-profanity-filter.webp)
 
 ### 📱 Responsive design
 
