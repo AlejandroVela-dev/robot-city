@@ -3,7 +3,7 @@ import Filter from 'bad-words';
 import { useNotification } from '../../notifications/NotificationProvider';
 const filter = new Filter();
 
-const Welcome = ({ topScores, setPlayerName, robots, gameStart }) => {
+const Welcome = ({ topScores, setPlayerName, robots, gameStart, isImageLoaded }) => {
   const Notification = useNotification();
 
   const isPlayerNameTaken = (playerName) => {
@@ -12,11 +12,13 @@ const Welcome = ({ topScores, setPlayerName, robots, gameStart }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (!isImageLoaded) return;
+
     const playerNameInput = e.target.playerName;
     const playerName = playerNameInput.value;
-    
+
     // PlayerName Blank Check
-    if(!playerName.trim()){
+    if (!playerName.trim()) {
       playerNameInput.focus();
       Notification('error', 'Hey! Your name is invisible!');
       return;
@@ -70,7 +72,12 @@ const Welcome = ({ topScores, setPlayerName, robots, gameStart }) => {
           {robots.map((robot) => {
             return (
               <div className="robot-description" key={robot.id}>
-                <img src={robot.picture} alt="Robot" width="75" height="75" />
+                <img
+                  src={robot.picture}
+                  alt={`${robot.name} from ${robot.origin}`}
+                  width="75"
+                  height="75"
+                />
                 <div className="robot-info">
                   <h2>{robot.name}</h2>
                   <p className="robot-origin">{robot.origin}</p>
@@ -79,8 +86,12 @@ const Welcome = ({ topScores, setPlayerName, robots, gameStart }) => {
             );
           })}
         </div>
-        <button type="submit" className="btn--start">
-          Start
+        <button
+          type="submit"
+          className="btn--start"
+          disabled={!isImageLoaded}
+        >
+          {isImageLoaded ? 'Start' : 'Loading...'}
         </button>
       </form>
     </div>

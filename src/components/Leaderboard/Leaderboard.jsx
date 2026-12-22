@@ -17,9 +17,15 @@ const Leaderboard = ({ topScores, playerName, playerTime, gameRestart }) => {
     setIsDataLoading(true);
     // Submits score to database
     const scoreRef = await addScore({ playerName, playerTime });
-    if (!scoreRef) return;
-    Notification('success', `Your score was recorded successfully!`);
     setIsDataLoading(false);
+
+    if (!scoreRef) {
+      Notification('error', 'Your score could not be saved. Try again later!');
+      return false;
+    }
+
+    Notification('success', `Your score was recorded successfully!`);
+    return true;
   };
 
   useEffect(() => {
@@ -27,9 +33,7 @@ const Leaderboard = ({ topScores, playerName, playerTime, gameRestart }) => {
     if (topScores.length < 5) {
       setIsTopScore(true);
     } else {
-      playerTime < topScores.at(-1)?.playerTime
-        ? setIsTopScore(true)
-        : setIsTopScore(false);
+      setIsTopScore(playerTime < topScores.at(-1)?.playerTime);
     }
   }, [playerTime, topScores]);
 

@@ -5,7 +5,6 @@ import {
   collection,
   query,
   orderBy,
-  deleteDoc,
   limit,
   doc,
   onSnapshot,
@@ -34,12 +33,6 @@ export const useFirestore = () => {
           };
         });
         setScores(scoresData);
-        // Track score that got removed from top 5 and delete it
-        snapshot.docChanges().forEach(async (change) => {
-          if (change.type === 'removed') {
-            await deleteScoreById(change.doc.id);
-          }
-        });
       },
       (error) => {
         console.error('There was an error getting snapshots: ', error);
@@ -60,14 +53,6 @@ export const addScore = async (score) => {
   return scoreDoc; // Undefined if error was thrown from await;
 };
 
-export const deleteScoreById = async (id) => {
-  const scoresRef = collection(dbFirestore, 'scores');
-  const docRef = doc(scoresRef, `${id}`);
-  return await deleteDoc(docRef).catch((error) => {
-    console.error('Error removing document from database: ', error);
-  });
-};
-
 export const getRobotCoords = async (robotId) => {
   const robotRef = doc(dbFirestore, 'robots', `${robotId}`);
   const robotSnapshot = await getDoc(robotRef).catch((error) => {
@@ -75,6 +60,8 @@ export const getRobotCoords = async (robotId) => {
       `Error reading document with ID ${robotId} from database: `,
       error
     );
+    return null;
   });
-  return robotSnapshot.data(); // Undefined if document (robotSnapshot) doesn't exist
+  if (!robotSnapshot || !robotSnapshot.exists()) return null;
+  return robotSnapshot.data();
 };

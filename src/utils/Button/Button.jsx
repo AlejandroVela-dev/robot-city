@@ -6,13 +6,13 @@ const Button = ({ text, link, icon, backgroundImg, additionalClassName }) => {
       <img
         className="btn-image"
         src={backgroundImg}
-        alt="Button Background"
+        alt=""
         height="71"
         width="320"
       />
       <div className="btn-overlay">
         <div className={'btn-content'}>
-          {icon && <img src={icon} alt="Icon" width="36" height="36" />}
+          {icon && <img src={icon} alt="" width="36" height="36" />}
           <h4>{text}</h4>
         </div>
       </div>

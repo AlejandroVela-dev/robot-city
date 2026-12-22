@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Robot coordinates are readable by the game, but never written by clients.
+    match /robots/{robotId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Scores are append-only records validated at write time.
+    // Clients cannot edit or delete existing scores (cleanup is not needed:
+    // the leaderboard only queries the best 5 entries).
+    match /scores/{scoreId} {
+      allow read: if true;
+      allow create: if isValidScore(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    function isValidScore(data) {
+      return data.keys().hasOnly(['playerName', 'playerTime'])
+        && data.playerName is string
+        && data.playerName.size() > 0
+        && data.playerName.size() <= 24
+        && data.playerTime is number
+        && data.playerTime > 0
+        && data.playerTime < 86400000;
+    }
+  }
+}

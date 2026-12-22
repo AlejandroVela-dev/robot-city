@@ -1,6 +1,11 @@
 .leaderboard {
   display: flex;
   background: url('../../assets/images/bg-leaderboard.webp');
+  background:
+    image-set(
+      url('../../assets/images/bg-leaderboard.avif') type('image/avif'),
+      url('../../assets/images/bg-leaderboard.webp') type('image/webp')
+    );
   font-size: 1.25rem;
 }
 

@@ -17,19 +17,22 @@ const ContextMenu = ({
   };
 
   return (
-    <div className="context-menu" style={contextMenuStyle}>
+    <ul className="context-menu" style={contextMenuStyle}>
       {lostRobots.map((robot) => (
-        <li
-          key={robot.id}
-          onClick={() => {
-            searchRobotAtCoords(robot, clickCoords);
-          }}
-        >
-          <img src={robot.picture} alt="Robot" width="60" height="60" />
-          <p>{robot.name}</p>
+        <li key={robot.id}>
+          <button
+            type="button"
+            className="context-menu__item"
+            onClick={() => {
+              searchRobotAtCoords(robot, clickCoords);
+            }}
+          >
+            <img src={robot.picture} alt="" width="60" height="60" />
+            <span>{robot.name}</span>
+          </button>
         </li>
       ))}
-    </div>
+    </ul>
   );
 };
 

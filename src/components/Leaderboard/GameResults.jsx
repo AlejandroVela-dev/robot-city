@@ -2,10 +2,17 @@ import { useState } from 'react';
 
 const GameResults = ({ isTopScore, submitScore }) => {
   const [isSubmitFormVisible, setIsSubmitFormVisible] = useState(true);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = () => {
-    setIsSubmitFormVisible(false);
-    submitScore();
+  const handleSubmit = async () => {
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+    const wasSaved = await submitScore();
+    setIsSubmitting(false);
+
+    if (wasSaved) {
+      setIsSubmitFormVisible(false);
+    }
   };
 
   return (
@@ -16,7 +23,11 @@ const GameResults = ({ isTopScore, submitScore }) => {
           {isSubmitFormVisible ? (
             <>
               <p>May I record that score in my database?</p>
-              <button className="btn--submit" onClick={handleSubmit}>
+              <button
+                className="btn--submit"
+                onClick={handleSubmit}
+                disabled={isSubmitting}
+              >
                 Ok
               </button>
             </>

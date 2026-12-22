@@ -1,5 +1,4 @@
 import { createContext, useContext, useReducer } from 'react';
-import { v4 } from 'uuid';
 import Notification from './Notification';
 
 const NotificationContext = createContext();
@@ -48,7 +47,7 @@ export const useNotification = () => {
   return (type, message) => {
     dispatch({
       type: 'ADD_NOTIFICATION',
-      payload: { id: v4(), type, message },
+      payload: { id: crypto.randomUUID(), type, message },
     });
   };
 };

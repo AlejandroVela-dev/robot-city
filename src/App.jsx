@@ -1,5 +1,5 @@
 import './App.css';
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import getRandomRobots from './data/robotsData';
 import { useFirestore } from './firebase/useFirestore';
 import Modal from './utils/Modal/Modal';
@@ -23,26 +23,37 @@ const App = () => {
   // Toggles between looking for robots or inactive (welcome/leaderboard). Used to control game Timer
   const [isGameActive, setIsGameActive] = useState(false);
 
+  // Prevents the timer from starting before the illustration is ready
+  const [isImageLoaded, setIsImageLoaded] = useState(false);
+
   // Controls what should be displayed inside Modal component (Welcome/Leaderboard) and its current visibility
   const [modalContent, setModalContent] = useState('welcome');
   const [isModalVisible, setIsModalVisible] = useState(true);
 
+  const handleImageLoaded = useCallback(() => {
+    setIsImageLoaded(true);
+  }, []);
+
   const gameStart = () => {
+    if (!isImageLoaded) return;
     setIsGameActive(true);
-    setPlayerTime({ ...playerTime, start: Date.now() });
+    setPlayerTime({ start: Date.now(), end: 0 });
     setIsModalVisible(false);
   };
 
   const gameEnd = () => {
     setRobots(getRandomRobots()); // gameEnd is triggered when all Robots are found, we prevent loop by resetting data here
     setIsGameActive(false);
-    setPlayerTime({ ...playerTime, end: Date.now() });
+    setPlayerTime((previousTime) => ({
+      ...previousTime,
+      end: Date.now(),
+    }));
     setModalContent('leaderboard');
     setIsModalVisible(true);
   };
 
   const gameRestart = () => {
-    setPlayerName();
+    setPlayerName('');
     setPlayerTime({ start: 0, end: 0 });
     setModalContent('welcome');
   };
@@ -66,6 +77,7 @@ const App = () => {
               setPlayerName={setPlayerName}
               robots={robots}
               gameStart={gameStart}
+              isImageLoaded={isImageLoaded}
             />
           )}
           {modalContent === 'leaderboard' && (
@@ -88,6 +100,7 @@ const App = () => {
           robots={robots}
           robotHasBeenFound={robotHasBeenFound}
           gameEnd={gameEnd}
+          onImageLoaded={handleImageLoaded}
         />
         <Footer />
       </div>
