@@ -1,7 +1,6 @@
 import './Game.css';
-import RobotCity1280 from '../../assets/images/main-robotcity-1280.avif';
-import RobotCity1920 from '../../assets/images/main-robotcity-1920.avif';
-import RobotCityFallback from '../../assets/images/main-robotcity-1920.webp';
+import RobotCity1280 from '../../assets/images/main-robotcity-1280.webp';
+import RobotCity from '../../assets/images/main-robotcity.webp';
 import { useState, useEffect, useRef } from 'react';
 import { getRobotCoords } from '../../firebase/useFirestore';
 import { useNotification } from '../../notifications/NotificationProvider';
@@ -76,24 +75,19 @@ const Game = ({ robots, robotHasBeenFound, gameEnd, onImageLoaded }) => {
 
   return (
     <div className="game" ref={gameRef}>
-      <picture>
-        <source
-          type="image/avif"
-          srcSet={`${RobotCity1280} 1280w, ${RobotCity1920} 1920w`}
-          sizes="(max-width: 1024px) 250vw, 100vw"
-        />
-        <img
-          width="1920"
-          height="2689"
-          ref={imgRef}
-          onClick={contextMenuTrigger}
-          onLoad={onImageLoaded}
-          className="main-robot-city"
-          src={RobotCityFallback}
-          alt="Robot City illustration. Click on the city to choose which robot you found."
-          fetchpriority="high"
-        />
-      </picture>
+      <img
+        width="1920"
+        height="2689"
+        ref={imgRef}
+        srcSet={`${RobotCity1280} 1280w, ${RobotCity} 1920w`}
+        sizes="(max-width: 1024px) 250vw, 100vw"
+        onClick={contextMenuTrigger}
+        onLoad={onImageLoaded}
+        className="main-robot-city"
+        src={RobotCity}
+        alt="Robot City illustration. Click on the city to choose which robot you found."
+        fetchpriority="high"
+      />
       {isContextMenuVisible && (
         <ContextMenu
           gameSize={{

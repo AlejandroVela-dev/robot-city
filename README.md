@@ -46,7 +46,7 @@ Player names are checked in the browser with [bad-words](https://www.npmjs.com/p
 
 ### 📱 Responsive design
 
-Flexbox/grid layout and media queries keep the app usable on small devices and landscape orientations. Robot locations use relative coordinates and the artwork is served as responsive AVIF/WebP images (`srcset` + `size`-aware selection) with a WebP fallback.
+Flexbox/grid layout and media queries keep the app usable on small devices and landscape orientations. Robot locations use relative coordinates and the artwork keeps its original high-quality 1920px WebP (with a 1280px variant selected via `srcset` on narrower screens) so the characters stay easy to identify.
 
 ![Responsive Design](./readme-assets/feature-responsive.webp)
 
